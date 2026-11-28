@@ -8,4 +8,23 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    chunkSizeWarningLimit: 700,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'three-vendor',
+              test: /node_modules[\\/]three/,
+            },
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom)/,
+            },
+          ],
+        },
+      },
+    },
+  },
 })
