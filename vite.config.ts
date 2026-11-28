@@ -10,19 +10,15 @@ export default defineConfig({
   ],
   build: {
     chunkSizeWarningLimit: 700,
-    rolldownOptions: {
+    rollupOptions: {
       output: {
-        codeSplitting: {
-          groups: [
-            {
-              name: 'three-vendor',
-              test: /node_modules[\\/]three/,
-            },
-            {
-              name: 'react-vendor',
-              test: /node_modules[\\/](react|react-dom)/,
-            },
-          ],
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) {
+            return 'three-vendor'
+          }
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+            return 'react-vendor'
+          }
         },
       },
     },
